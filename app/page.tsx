@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 
-const API_URL = "http://localhost:8080/api/students";
+const API_URL = "https://studentbackendapi-f31yrw1l.b4a.run/";
 
 export default function Home() {
   const [students, setStudents] = useState([]);

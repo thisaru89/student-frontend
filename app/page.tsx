@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import toast, { Toaster } from 'react-hot-toast';
 
 const API_URL = "https://student-backend-dqmq.onrender.com/api/students";
 
@@ -35,12 +36,16 @@ export default function Home() {
           body: JSON.stringify({ name, course, email, phone }),
         });
         setEditingId(null);
+        // Update Message
+        toast.success("Student details updated! ✅");
       } else {
         await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, course, email, phone }),
         });
+        // Add Message
+        toast.success("Student successfully added! 🎉");
       }
       setName("");
       setCourse("");
@@ -49,6 +54,7 @@ export default function Home() {
       fetchStudents();
     } catch (error) {
       console.error("Error saving student:", error);
+      toast.error("Something went wrong!");
     }
   };
 
@@ -64,16 +70,19 @@ export default function Home() {
     try {
       if(window.confirm("Are you sure you want to delete this student?")) {
         await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+        // Delete Message
+        toast.success("Student successfully deleted! 🗑️");
         fetchStudents();
       }
     } catch (error) {
       console.error("Error deleting student:", error);
+      toast.error("Failed to delete student!");
     }
   };
 
   return (
     <div className="min-h-screen bg-[#0f111a] text-gray-200 p-6 md:p-12 relative overflow-hidden font-sans selection:bg-purple-500/30">
-      
+      <Toaster position="top-right" toastOptions={{ duration: 3000, style: { background: '#333', color: '#fff' } }} />
       {/* Subtle Ambient Background */}
       <div className="fixed top-[-20%] left-[-10%] w-[500px] h-[500px] bg-purple-600/20 rounded-full mix-blend-screen filter blur-[120px] pointer-events-none"></div>
       <div className="fixed bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-pink-600/10 rounded-full mix-blend-screen filter blur-[150px] pointer-events-none"></div>
